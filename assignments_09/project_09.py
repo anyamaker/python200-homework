@@ -1,3 +1,4 @@
+# Video walkthrough: https://www.youtube.com/watch?v=f4NA5YPGAfU
 """Week 9 project: Extract + Load pipeline from Open-Meteo to Supabase."""
 
 import os
