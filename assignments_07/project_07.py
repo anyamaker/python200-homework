@@ -195,12 +195,17 @@ if __name__ == "__main__":
     print(f"--- My query 1: {my_query_1} ---")
     response_1 = agent.run(my_query_1, reset=False, additional_args={"df": df})
     print(response_1)
+    # Q1 mode: Code generation. The agent had to write custom pandas code to filter 
+    # the dataframe by year, find the max gdp_per_capita, and return the corresponding 
+    # happiness score, because the available tools could not do this combination.
 
     my_query_2 = "Create a bar chart showing the average happiness_score for each region in 2024, sorted from highest to lowest. Save it to outputs/happiness_2024_by_region.png."
     print(f"\n{'=' * 70}")
     print(f"--- My query 2: {my_query_2} ---")
     response_2 = agent.run(my_query_2, reset=False, additional_args={"df": df})
     print(response_2)
+    # Q2 mode: Code generation. The agent wrote matplotlib code to create the bar chart 
+    # and save it, since none of the provided tools create plots.
 
 # --- Reflection ---
 #
