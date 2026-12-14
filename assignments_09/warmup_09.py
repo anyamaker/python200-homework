@@ -182,5 +182,38 @@ def safe_upsert(supabase, records):
 
 
 if __name__ == "__main__":
+    from datetime import date, timedelta
+    
     supabase = get_client()
-    print("Client created successfully.")
+    print("Client created successfully.\n")
+
+    # CRUD Q1: Insert a test record
+    print("--- Running Q1: Insert Test Record ---")
+    try:
+        insert_test_record(supabase)
+    except Exception as e:
+        print(f"Skipping insert (record might already exist): {e}")
+
+    # CRUD Q3: Safe Upsert
+    print("\n--- Running Q3: Safe Upsert ---")
+    today = date.today()
+    test_records = [
+        {
+            "date": str(today),
+            "temperature_2m_max": 25.0,
+            "temperature_2m_min": 14.0,
+            "precipitation_sum": 0.0,
+            "wind_speed_10m_max": 12.0,
+        }
+    ]
+    safe_upsert(supabase, test_records)
+
+    # CRUD Q2: Get Records by Date Range (checking the last 30 days)
+    print("\n--- Running Q2: Get Records by Date Range ---")
+    start_date = str(today - timedelta(days=30))
+    end_date = str(today)
+    
+    rows = get_records_by_date_range(supabase, start_date, end_date)
+    print(f"Found {len(rows)} rows between {start_date} and {end_date}:")
+    for row in rows:
+        print(row)
