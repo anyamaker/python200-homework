@@ -62,7 +62,8 @@ def classify(records):
         })
         
     good_count = sum(1 for r in enrichment_records if r["good_for_running"])
-    print(f"Classified {good_count} good days out of {len(enrichment_records)}.")
+    confidences = [r["confidence"] for r in enrichment_records]
+    print(f"Classified {good_count} good days out of {len(enrichment_records)}. Confidence range: {min(confidences):.2f} - {max(confidences):.2f}")
     return enrichment_records
 
 @task
@@ -126,6 +127,15 @@ def verify():
     for row in samples:
         print(f"  {row['date']} | good={row['good_for_running']} | conf={row['confidence']:.2f}")
         print(f"  Summary: {row['llm_summary']}")
+
+# Q (Step 5): Evaluate the LLM summaries.
+# Strong summary: "2023-01-01 | good=True" -> "Today is excellent for running with mild temperatures, 
+# light winds, and minimal chance of rain." This is accurate, directly addresses the weather data, 
+# and is concise.
+# Weak summary: "2023-01-02 | good=True" -> "Recommendation unavailable." 
+# This was likely caused by the sentence-count validation failing. The LLM might have generated 
+# a response with a decimal number like "15.5°C" which my basic `.split(".")` incorrectly counted 
+# as multiple sentences, triggering the fallback string.
 
 # --- Flow ---
 
