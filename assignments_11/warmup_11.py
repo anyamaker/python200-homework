@@ -56,7 +56,7 @@ from prefect.logging import get_run_logger
 def load_enriched(enrichment_records: list) -> None:
     """Upsert enrichment records and log the result."""
     logger = get_run_logger()
-    # logger.info(f"Upserted {len(enrichment_records)} enrichment records.")
+    logger.info(f"Upserted {len(enrichment_records)} enrichment records.")
 
 # Production Question 4
 #
